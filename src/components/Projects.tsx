@@ -4,15 +4,25 @@ interface Project {
   highlight: string;
   image?: string;
   tech: string[];
-  demo: string;
+  demo?: string;
   code: string;
 }
 
 const projects: Project[] = [
   {
+    title: "اپلیکیشن نوبت‌دهی کلینیک (React)",
+    description: "نوبت‌گیری و مدیریت کلینیک‌ها و پزشکان، متصل به یک REST API",
+    highlight:
+      "ورود با توکن، گرفتن نوبت از روی اسلات‌های واقعی سرور، و پنل ادمین",
+    image: "/projects/clinic.png",
+    tech: ["React", "TypeScript", "Axios", "Tailwind CSS", "Vite"],
+    code: "https://github.com/zahraslani/clinic-booking",
+  },
+  {
     title: "سایت آب‌وهوا (React)",
     description: "جستجوی شهر و نمایش دما، با React و TypeScript",
-    highlight: "جستجوی خودکار با debounce، حالت loading و خطا، و استایل کامل با Tailwind",
+    highlight:
+      "جستجوی خودکار با debounce، حالت loading و خطا، و استایل کامل با Tailwind",
     image: "/projects/weather-react.png",
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
     demo: "https://weather-react-amber.vercel.app",
@@ -30,7 +40,8 @@ const projects: Project[] = [
   {
     title: "اپلیکیشن جستجوی فیلم (Vue)",
     description: "جستجوی فیلم با API و ذخیره‌ی علاقه‌مندی‌ها",
-    highlight: "جستجوی خودکار (autocomplete) و مدیریت state با Pinia بین دو صفحه",
+    highlight:
+      "جستجوی خودکار (autocomplete) و مدیریت state با Pinia بین دو صفحه",
     image: "/projects/movie.png",
     tech: ["Vue 3", "TypeScript", "Pinia", "Vue Router", "OMDb API"],
     demo: "https://vue-movie-app-vert.vercel.app",
@@ -69,27 +80,38 @@ export default function Projects() {
                 />
               )}
               <div className="p-6 flex-1">
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{project.title}</h3>
-                <p className="text-gray-600 text-sm mb-2">{project.description}</p>
-                <p className="text-gray-500 text-sm mb-4">{project.highlight}</p>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">
+                  {project.title}
+                </h3>
+                <p className="text-gray-600 text-sm mb-2">
+                  {project.description}
+                </p>
+                <p className="text-gray-500 text-sm mb-4">
+                  {project.highlight}
+                </p>
                 <ul className="flex flex-wrap gap-2">
                   {project.tech.map((t) => (
-                    <li key={t} className="bg-indigo-50 text-gray-700 text-xs px-2 py-1 rounded">
+                    <li
+                      key={t}
+                      className="bg-indigo-50 text-gray-700 text-xs px-2 py-1 rounded"
+                    >
                       {t}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="px-6 pb-6 flex gap-4">
-                <a
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`مشاهده دموی ${project.title}`}
-                  className="text-primary text-sm font-medium hover:underline focus-visible:ring-2 focus-visible:ring-primary rounded"
-                >
-                  مشاهده دمو
-                </a>
+                {project.demo && (
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`مشاهده دموی ${project.title}`}
+                    className="text-primary text-sm font-medium hover:underline focus-visible:ring-2 focus-visible:ring-primary rounded"
+                  >
+                    مشاهده دمو
+                  </a>
+                )}
                 <a
                   href={project.code}
                   target="_blank"
